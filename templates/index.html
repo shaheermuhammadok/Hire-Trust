@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>HireTrust: match resumes to jobs</title>
+<meta name="description" content="HireTrust reads resumes, scores them against a job and shows which skills are missing.">
+<link rel="icon" href="../static/img/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../static/css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="row wrap">
+<span class="brand" aria-label="HireTrust"><img src="../static/img/mark.png" alt="" width="30" height="33"><span class="wm">Hire<b>Trust</b></span></span>
+<span class="grow"></span>
+<button id="bk" aria-label="Go back" title="Back">←</button>
+<button id="fw" aria-label="Go forward" title="Forward">→</button>
+<button id="d3" aria-pressed="false">3D charts</button>
+<button id="hc" aria-pressed="false" aria-label="High contrast" title="High contrast">🌙</button>
+</div></header>
+
+<main id="main">
+<div id="H">
+<section class="hero">
+<h1 class="rise">Hire with trust.<br>Apply with confidence.</h1>
+<p class="lead rise" style="animation-delay:.1s">HireTrust reads every resume, scores it against the job and shows exactly which skills are missing.</p>
+<div class="row ctr rise" style="animation-delay:.2s">
+<button class="go big" data-go="A">I am an applicant <span class="arr">→</span></button>
+<button class="big" data-go="R">I am a recruiter <span class="arr">→</span></button>
+</div>
+<div class="stage rise" style="animation-delay:.3s">
+<canvas id="hero" width="560" height="430" role="img" aria-label="Example skill radar chart comparing two candidates for a frontend job"></canvas>
+</div>
+</section>
+
+<section class="band"><div class="wrap">
+<h2 class="xl">Three steps. No guesswork.</h2>
+<ol class="three">
+<li><h3>1. Upload</h3><p>Drop in a PDF or DOCX resume. HireTrust pulls out contact details, skills, education and experience.</p></li>
+<li><h3>2. Review</h3><p>Fix anything it got wrong. You stay in control of what is saved.</p></li>
+<li><h3>3. Match</h3><p>Get a score, a skill-gap chart and a tip on which required skills to add or learn.</p></li>
+</ol></div></section>
+
+<section class="wrap feat">
+<h2 class="xl">Built for both sides of hiring.</h2>
+<div class="cards">
+<div><h3>Resume parsing</h3><p>Text extraction and language processing turn an unstructured file into an editable profile.</p></div>
+<div><h3>Fair match score</h3><p>70% weighted skill coverage and 30% TF-IDF cosine similarity. Required skills count double.</p></div>
+<div><h3>Skill-gap charts</h3><p>Radar charts drawn on Canvas in 2D, or in 3D that you can rotate.</p></div>
+<div><h3>Recruiter ranking</h3><p>Post a job, set a minimum score and compare two candidates side by side.</p></div>
+<div><h3>Accessible by design</h3><p>Keyboard navigation, readable type, a high-contrast mode and a layout that fits any screen.</p></div>
+<div><h3>Clear feedback</h3><p>Every error says what went wrong and how to fix it.</p></div>
+</div></section>
+
+<section class="cta"><div class="wrap">
+<h2 class="xl">Ready when you are.</h2>
+<div class="row ctr"><button class="light big" data-go="A">Start as applicant <span class="arr">→</span></button><button class="ghost big" data-go="R">Start as recruiter <span class="arr">→</span></button></div>
+</div></section>
+</div>
+
+<div id="A" class="wrap" hidden>
+<h1 class="pt">Applicant portal</h1>
+<ol class="steps" aria-label="Progress"><li id="s1" class="on">Upload</li><li id="s2">Review</li><li id="s3">Result</li></ol>
+<div class="grid">
+<section>
+<h2>Your resume</h2>
+<div id="drop">Drop a PDF or DOCX here<br>or<br><button type="button" id="pick">Choose a file</button><input type="file" id="file" accept=".pdf,.docx" hidden></div>
+<button id="sample">Use a sample resume</button>
+<p id="msg" role="status"></p>
+<label>Name<input id="name"></label>
+<label>Email<input id="email" type="email"></label>
+<label>Phone<input id="phone"></label>
+<label>Skills, separated by commas<textarea id="skills" rows="3"></textarea></label>
+<label>Education<textarea id="education" rows="2"></textarea></label>
+<label>Experience<textarea id="experience" rows="3"></textarea></label>
+<label>Job to apply for<select id="job"></select></label>
+<p><button class="go" id="apply">Save and apply</button></p>
+</section>
+<section>
+<h2>Your match</h2>
+<div id="result" aria-live="polite"><p class="empty">Add a resume, check the details, then select Save and apply. Your score and skill chart appear here.</p></div>
+<canvas id="radar" width="560" height="430" role="img" tabindex="0" aria-label="Skill radar chart. In 3D mode, drag or use arrow keys to rotate."></canvas>
+</section>
+</div>
+</div>
+
+<div id="R" class="wrap" hidden>
+<h1 class="pt">Recruiter portal</h1>
+<div id="stats" class="stats"></div>
+<div class="grid">
+<section>
+<h2>Post a job</h2>
+<label>Title<input id="jt"></label>
+<label>Description<textarea id="jd" rows="3"></textarea></label>
+<label>Mandatory skills (weight 1.0)<input id="jm"></label>
+<label>Optional skills (weight 0.5)<input id="jo"></label>
+<p><button class="go" id="post">Post job</button> <span id="pm" role="status"></span></p>
+<h2>Score spread</h2>
+<canvas id="curve" width="560" height="260" role="img"></canvas>
+</section>
+<section>
+<h2>Candidate ranking</h2>
+<label>Job<select id="rjob"></select></label>
+<label>Minimum score: <b id="mv">0</b>%<input type="range" id="min" max="100" value="0"></label>
+<ol id="board" class="board"></ol>
+<p class="note">Tick two candidates to compare them.</p>
+<canvas id="cmp" width="560" height="430" role="img" tabindex="0" aria-label="Candidate comparison radar chart. In 3D mode, drag or use arrow keys to rotate."></canvas>
+<p id="ct"></p>
+</section>
+</div>
+</div>
+</main>
+
+<footer><div class="wrap row wrapx">
+<img src="../static/img/mark.png" alt="" width="26" height="29">
+<span><strong>HireTrust</strong> · HCI and Computer Graphics lab project, SZABIST BSCS 3-C<br>Developers: Muhammad Shaheer and Faraz Ali</span>
+</div></footer>
+<script src="../static/js/app.js"></script>
+</body>
+</html>
